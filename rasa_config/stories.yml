@@ -1,0 +1,9 @@
+# stories.yml
+stories:
+  - story: check order status
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: order_status
+      - action: utter_ask_order_id
+      - action: action_fetch_order_status

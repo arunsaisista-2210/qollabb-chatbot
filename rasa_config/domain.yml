@@ -1,0 +1,28 @@
+# domain.yml
+version: "3.1"
+
+intents:
+  - greet
+  - order_status
+  - refund_request
+  - escalate
+
+entities:
+  - order_id
+
+slots:
+  order_id:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: order_id
+
+responses:
+  utter_greet:
+    - text: "Hello! Welcome to Qollabb support. How can I help you?"
+  utter_ask_order_id:
+    - text: "Could you please share your order ID?"
+
+actions:
+  - action_fetch_order_status
+  - action_handoff_to_agent
